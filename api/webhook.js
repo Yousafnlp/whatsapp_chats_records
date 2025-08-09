@@ -92,6 +92,11 @@ export default async function handler(req, res) {
     const from = message.from || contact.wa_id || "";
     const messageText = message.text?.body || "";
 
+    // ✅ Skip if empty or only commas
+    if (!messageText.trim() || /^[,]+$/.test(messageText.trim())) {
+      console.log("Skipped empty/comma-only message:", messageText);
+      return res.json({ ok: true, skipped: true });
+    }
     await logToGoogleSheets({ name, from, messageText });
     return res.json({ ok: true });
   } catch (err) {
