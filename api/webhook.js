@@ -59,7 +59,7 @@ async function logToGoogleSheets({ name, from, messageText }) {
     const updatedMsg = existingMsg
       ? `${existingMsg}, ${messageText}`
       : messageText;
-    if (!updatedMsg.trim() || /^[,]+$/.test(messageText.trim())) {
+    if (!updatedMsg.trim() || !/^[,]+$/.test(messageText.trim())) {
       return res.json({ ok: true });
     }
     await sheets.spreadsheets.values.update({
@@ -96,7 +96,7 @@ export default async function handler(req, res) {
     const messageText = message.text?.body || "";
 
     // ✅ Skip if empty or only commas
-    if (!messageText.trim() || /^[,]+$/.test(messageText.trim())) {
+    if (!messageText.trim() || !/^[,]+$/.test(messageText.trim())) {
       return res.json({ ok: true });
     }
     await logToGoogleSheets({ name, from, messageText });
