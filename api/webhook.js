@@ -56,8 +56,9 @@ async function logToGoogleSheets({ name, from, messageText }) {
 
   if (numberIndex !== -1) {
     const existingMsg = rows[numberIndex][2] || "";
-    const updatedMsg = existingMsg + "," + messageText;
-
+    const updatedMsg = existingMsg
+      ? `${existingMsg}, ${messageText}`
+      : messageText;
     await sheets.spreadsheets.values.update({
       spreadsheetId: SPREADSHEET_ID,
       range: `Sheet1!C${numberIndex + 1}:D${numberIndex + 1}`,
