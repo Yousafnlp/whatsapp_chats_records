@@ -56,7 +56,9 @@ async function logToGoogleSheets({ name, from, messageText }) {
 
   if (numberIndex !== -1) {
     const existingMsg = rows[numberIndex][2] || "";
-    const updatedMsg = existingMsg + messageText;
+    const updatedMsg = existingMsg
+      ? `${existingMsg}, ${messageText}`
+      : messageText;
     await sheets.spreadsheets.values.update({
       spreadsheetId: SPREADSHEET_ID,
       range: `Sheet1!C${numberIndex + 1}:D${numberIndex + 1}`,
@@ -88,12 +90,10 @@ export default async function handler(req, res) {
 
     const name = contact.profile?.name || "";
     const from = message.from || contact.wa_id || "";
-    const messageText = message.text?.body + "," || "";
+    const messageText = message.text?.body || "";
 
-    // ✅ Skip if empty or only commas
-    if (!messageText.trim() || /^\s*(?:,+)?\s*$/.test(messageText.trim())) {
-      console.log("Skipped empty/comma-only message:", messageText);
-      return res.json({ ok: true, skipped: true });
+    if (!messageText.trim()) {
+      return res.json({ ok: true });
     }
     await logToGoogleSheets({ name, from, messageText });
     return res.json({ ok: true });
