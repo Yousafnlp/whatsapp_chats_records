@@ -56,7 +56,7 @@ async function logToGoogleSheets({ name, from, messageText }) {
 
   if (numberIndex !== -1) {
     const existingMsg = rows[numberIndex][2] || "";
-    const updatedMsg = existingMsg + " " + messageText;
+    const updatedMsg = existingMsg + "," + messageText;
 
     await sheets.spreadsheets.values.update({
       spreadsheetId: SPREADSHEET_ID,
@@ -89,7 +89,7 @@ export default async function handler(req, res) {
 
     const name = contact.profile?.name || "";
     const from = message.from || contact.wa_id || "";
-    const messageText = (message.text?.body || "") + ",";
+    const messageText = message.text?.body || "";
 
     await logToGoogleSheets({ name, from, messageText });
     return res.json({ ok: true });
