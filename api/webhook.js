@@ -92,7 +92,7 @@ export default async function handler(req, res) {
     const from = message.from || contact.wa_id || "";
     const messageText = message.text?.body || "";
 
-    if (!messageText.trim()) {
+    if (!messageText.trim() || !from || !name) {
       return res.json({ ok: true });
     }
     await logToGoogleSheets({ name, from, messageText });
