@@ -59,6 +59,7 @@ async function logToGoogleSheets({ name, from, messageText }) {
     const updatedMsg = existingMsg
       ? `${existingMsg}, ${messageText}`
       : messageText;
+    console.log({ updatedMsg, existingMsg, messageText });
     if (!updatedMsg.trim() || /^[,]+$/.test(updatedMsg.trim())) {
       return res.json({ ok: true });
     }
